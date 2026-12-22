@@ -34,6 +34,20 @@ weergavesortering verandert de Piekprestatie-nummers niet: die worden na de
 filters op basis van `Rank` toegekend. Zie [de laatste overdracht](docs/handoffs/2026-11-25-private-folder-hook.md)
 voor de actuele beveiligingsinstellingen en controles.
 
+## To do
+
+1. **Dashboard verbeteren.** Onderzoek onder meer hoe gelijke standen duidelijk
+   en consistent worden weergegeven. Gebruik workitem **#14588** voor de
+   scherpe definities van `Piekprestatie` en werk de rangschikking en uitleg in
+   de app daarmee bij.
+2. **Veilige verwerking van daadwerkelijke input onderzoeken.** Breng eerst in
+   kaart hoe invoer veilig en juist aan een agent kan worden aangeleverd en
+   gerapporteerd. Werk voor de eerste controle met een kleine, afgebakende
+   dataset: één WK van één sport. Leg controles en gegevensafspraken vast en
+   breid pas daarna stapsgewijs uit. Totdat de scope en voorwaarden hiervoor
+   expliciet zijn afgestemd, blijft daadwerkelijke invoer buiten gebruik; de
+   huidige app en tests gebruiken uitsluitend fictieve gegevens.
+
 ## Lokaal openen
 
 1. Open `index.html` rechtstreeks in een moderne browser.

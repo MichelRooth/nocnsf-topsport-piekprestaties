@@ -40,13 +40,12 @@ voor de actuele beveiligingsinstellingen en controles.
    en consistent worden weergegeven. Gebruik workitem **#14588** voor de
    scherpe definities van `Piekprestatie` en werk de rangschikking en uitleg in
    de app daarmee bij.
-2. **Veilige verwerking van daadwerkelijke input onderzoeken.** Breng eerst in
-   kaart hoe invoer veilig en juist aan een agent kan worden aangeleverd en
-   gerapporteerd. Werk voor de eerste controle met een kleine, afgebakende
-   dataset: één WK van één sport. Leg controles en gegevensafspraken vast en
-   breid pas daarna stapsgewijs uit. Totdat de scope en voorwaarden hiervoor
-   expliciet zijn afgestemd, blijft daadwerkelijke invoer buiten gebruik; de
-   huidige app en tests gebruiken uitsluitend fictieve gegevens.
+2. **Veilige verwerking van daadwerkelijke input verder afbakenen.** Er is op
+   expliciet verzoek een aparte lokale previewgenerator voor een opgegeven
+   Excelbestand. Deze staat los van de webapp en verwerkt alleen het bestand
+   dat de gebruiker aan het script meegeeft. Leg verdere controles en
+   gegevensafspraken vast voordat deze route wordt uitgebreid; de webapp en
+   tests blijven uitsluitend fictieve gegevens gebruiken.
 
 ## Lokaal openen
 
@@ -63,7 +62,30 @@ voor de actuele beveiligingsinstellingen en controles.
 6. Gebruik **Wis filters** om alle filters te legen.
 
 Er is geen installatie, build, backend, import, externe dienst of netwerkverbinding
-nodig. De app leest geen bestanden; de fictieve dataset staat in `src/app.js`.
+nodig om de webapp te openen. `index.html` leest geen bestanden; de fictieve
+dataset staat in `src/app.js`.
+
+## Losse preview van een Excelbestand
+
+Voor een lokaal opgegeven `.xlsx`-bestand is er een aparte PowerShell-generator.
+Deze verandert `index.html` en `src/app.js` niet. Voer de opdracht uit vanuit de
+repositorymap en vervang het voorbeeldpad:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\scripts\generate-piekprestatie-preview.ps1" -InputPath ".\data\Nieuwe dataset.xlsx"
+```
+
+De generator schrijft een HTML-preview naar `output/preview-piekprestaties-<bestandsnaam>.html`.
+Je kunt optioneel een eigen uitvoerpad meegeven met `-OutputPath`. Het eerste
+werkblad moet de kolommen `Person`, `CompetitionSet`, `Year`, `Sport`,
+`Discipline` en `Rank` bevatten. Alleen rijen met numerieke `Rank` en ingevulde
+persoon en discipline komen in de preview.
+
+De preview heeft zoek- en keuzefilters voor sporter, discipline en
+`CompetitionSet`, plus een meerkeuzefilter voor jaren. Na filters wordt
+`Piekprestatie` per persoon en discipline opnieuw berekend. De kolommen Sporter,
+Piekprestatie, Rank, CompetitieSet, Jaar, Sport en Discipline zijn sorteerbaar.
+Klik opnieuw op dezelfde kolomkop om de sorteerrichting om te draaien.
 
 ## Huidige interpretatie van de regels
 
@@ -113,11 +135,13 @@ omgeving. Voer ze uit zodra Node.js beschikbaar is.
 
 ## Gegevensbescherming
 
-Verwerk uitsluitend zelfgemaakte fictieve testgegevens. Daadwerkelijke
-sporterdata en invoerbestanden zijn buiten scope: lees, importeer, kopieer,
-verwerk of upload die niet. `data/Voorbeelddata/` mag als voorbeeldmateriaal
-worden geopend wanneer dat nodig is. `data/Private/` mag nooit worden geopend
-of geïnventariseerd.
+De webapp en tests gebruiken uitsluitend zelfgemaakte fictieve gegevens.
+De aparte Excel-preview is een beperkte lokale route voor een bestand dat de
+gebruiker expliciet aan het script meegeeft; er is geen automatische import,
+upload, externe dienst of netwerkverbinding. Bronbestanden in de hoofdmap
+`data/` met extensie `.xlsx` en gegenereerde previews in `output/` zijn door
+`.gitignore` uitgesloten van Git. `data/Private/` mag nooit worden geopend of
+geïnventariseerd.
 
 De Codex-configuratie staat in `.codex/config.toml`; die weigert lees- en
 schrijftoegang tot `data/Private/`. De `PreToolUse`-hook in `.codex/hooks.json`
@@ -135,6 +159,7 @@ voor de volledige afspraken en controles.
 
 - `index.html` — lokale webapp-pagina.
 - `src/app.js` — fictieve records, filter- en sorteerverwerking en rendering.
+- `scripts/generate-piekprestatie-preview.ps1` — generator voor een losse lokale Excel-preview.
 - `src/styles.css` — vormgeving.
 - `tests/` — controles met uitsluitend fictieve gegevens.
 - `.codex/` — Codex-projectinstellingen en de hook voor `data/Private/`.

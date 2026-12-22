@@ -4,6 +4,7 @@ data/Voorbeelddata/
 data/private/
 data/Private/
 media/private/
+/data/*.xlsx
 
 # Lokale configuratie en secrets.
 .env
